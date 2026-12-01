@@ -63,7 +63,7 @@ export default function SpatialBackground() {
         style={parallax ? { x: l3x, y: l3y } : undefined}
         className={`absolute inset-0 ${coarsePointer ? 'hidden' : 'hidden md:block'}`}
       >
-        <motion.div style={{ y: scroll2 }} className="absolute inset-0">
+        <motion.div style={coarsePointer ? undefined : { y: scroll2 }} className="absolute inset-0">
           <div
             className="spatial-orb absolute left-[8%] top-[55%] h-[46vh] w-[46vh] rounded-full blur-[90px]"
             style={{ background: 'var(--orb-silver)' }}
@@ -73,7 +73,7 @@ export default function SpatialBackground() {
 
       {/* depth layer 2 - mid */}
       <motion.div style={parallax ? { x: l2x, y: l2y } : undefined} className="absolute inset-0">
-        <motion.div style={{ y: scroll1 }} className="absolute inset-0">
+        <motion.div style={coarsePointer ? undefined : { y: scroll1 }} className="absolute inset-0">
           <div
             className="spatial-orb absolute right-[6%] top-[12%] h-[52vh] w-[52vh] rounded-full blur-[100px] animate-aurora"
             style={{ background: 'var(--orb-violet)', animationDelay: '-7s' }}

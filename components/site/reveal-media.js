@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import { useCoarsePointer } from '@/hooks/use-coarse-pointer'
+import AutoVideo from './auto-video'
 
 const ease = [0.22, 1, 0.36, 1]
 
@@ -51,12 +52,29 @@ export default function RevealMedia({
     return () => clearTimeout(t)
   }, [type, src, coarse])
 
+  // Videos play while on screen and pause when scrolled away, on every device.
+  // The poster frame covers loading, so no fade-in gate is needed.
+  if (type === 'video') {
+    const { group, preload, controls } = videoProps
+    return (
+      <div ref={ref} className={`relative overflow-hidden ${wrapperClassName}`}>
+        <AutoVideo
+          src={src}
+          poster={poster}
+          group={group}
+          preload={preload}
+          controls={controls}
+          className={className}
+          style={style}
+        />
+      </div>
+    )
+  }
+
   if (coarse) {
     return (
       <div ref={ref} className={`relative overflow-hidden ${wrapperClassName}`}>
-        {type === 'video' ? (
-          <video ref={setMediaRef} src={src} poster={poster} className={className} style={style} {...videoProps} />
-        ) : (
+        {type === 'video' ? null : (
           // eslint-disable-next-line @next/next/no-img-element
           <img
             ref={setMediaRef}

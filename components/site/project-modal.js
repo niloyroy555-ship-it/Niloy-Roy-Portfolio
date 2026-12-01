@@ -1,18 +1,21 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { X } from 'lucide-react'
 import RevealMedia from './reveal-media'
+import { setAutoVideoGroupSuspended } from './auto-video'
 import { useCoarsePointer } from '@/hooks/use-coarse-pointer'
 
 const ease = [0.22, 1, 0.36, 1]
 
-function GalleryItem({ src, i, coarse }) {
+function GalleryItem({ src, i }) {
   const isVideo = src.endsWith('.mp4')
   const poster = isVideo ? src.replace('/motion/', '/motion/posters/').replace('.mp4', '.jpg') : undefined
+  // Plain translucent tile instead of `glass-chip`: dozens of backdrop-filter
+  // layers in one scrolling list is very expensive on a phone GPU.
   return (
-    <div className="overflow-hidden rounded-3xl glass-chip">
+    <div className="overflow-hidden rounded-3xl bg-white/[0.04] ring-1 ring-inset ring-white/10">
       {isVideo ? (
         <RevealMedia
           type="video"
@@ -20,7 +23,7 @@ function GalleryItem({ src, i, coarse }) {
           poster={poster}
           delay={(i % 2) * 0.08}
           className="h-full w-full object-cover"
-          videoProps={{ controls: true, muted: true, loop: true, playsInline: true, preload: coarse ? 'none' : 'metadata' }}
+          videoProps={{ controls: true, group: 'modal' }}
         />
       ) : (
         <RevealMedia
@@ -31,6 +34,38 @@ function GalleryItem({ src, i, coarse }) {
         />
       )}
     </div>
+  )
+}
+
+// Case studies can hold 60-130 images. Mounting them all at once makes the
+// modal slow to open and heavy to scroll, so they are added in batches as the
+// visitor nears the end of what is already on screen.
+const GALLERY_BATCH = 12
+
+function Gallery({ items }) {
+  const [count, setCount] = useState(GALLERY_BATCH)
+  const sentinel = useRef(null)
+
+  useEffect(() => {
+    const el = sentinel.current
+    if (!el || count >= items.length) return
+    const io = new IntersectionObserver(
+      ([entry]) => { if (entry.isIntersecting) setCount((c) => Math.min(items.length, c + GALLERY_BATCH)) },
+      { rootMargin: '800px 0px' }
+    )
+    io.observe(el)
+    return () => io.disconnect()
+  }, [count, items.length])
+
+  return (
+    <>
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        {items.slice(0, count).map((src, i) => (
+          <GalleryItem key={src + i} src={src} i={i} />
+        ))}
+      </div>
+      {count < items.length && <div ref={sentinel} aria-hidden className="h-px w-full" />}
+    </>
   )
 }
 
@@ -57,6 +92,8 @@ export default function ProjectModal({ project, onClose }) {
 
     document.body.style.overflow = 'hidden'
     if (window.__lenis) window.__lenis.stop()
+    // Nothing behind the overlay should keep decoding video.
+    setAutoVideoGroupSuspended('page', true)
 
     // Push a history entry the moment a case study opens, so Android's
     // hardware/gesture back button closes this modal and returns to the
@@ -77,6 +114,7 @@ export default function ProjectModal({ project, onClose }) {
     return () => {
       document.body.style.overflow = ''
       if (window.__lenis) window.__lenis.start()
+      setAutoVideoGroupSuspended('page', false)
       window.removeEventListener('popstate', onPopState)
       window.removeEventListener('keydown', onKey)
       // Closed via the X button / backdrop tap / Escape rather than the
@@ -105,8 +143,8 @@ export default function ProjectModal({ project, onClose }) {
         >
           {/* Backdrop */}
           <motion.div
-            className="absolute inset-0 bg-base/75"
-            style={{ backdropFilter: 'blur(8px)', WebkitBackdropFilter: 'blur(8px)' }}
+            className={`absolute inset-0 ${coarse ? 'bg-base/95' : 'bg-base/75'}`}
+            style={coarse ? undefined : { backdropFilter: 'blur(8px)', WebkitBackdropFilter: 'blur(8px)' }}
             onClick={onClose}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -139,14 +177,7 @@ export default function ProjectModal({ project, onClose }) {
                   poster={project.cover.replace('/motion/', '/motion/posters/').replace('.mp4', '.jpg')}
                   className="h-full w-full object-cover"
                   style={heroStyle}
-                  videoProps={{
-                    autoPlay: !coarse || project.alwaysAutoplay,
-                    muted: true,
-                    loop: true,
-                    playsInline: true,
-                    controls: coarse,
-                    preload: project.alwaysAutoplay ? 'auto' : (coarse ? 'none' : 'metadata'),
-                  }}
+                  videoProps={{ group: 'modal', controls: coarse }}
                 />
               ) : (
                 <RevealMedia type="image" src={project.cover} alt={project.title} className="h-full w-full object-cover" style={heroStyle} />
@@ -188,11 +219,7 @@ export default function ProjectModal({ project, onClose }) {
               {/* Gallery */}
               <div>
                 <p className="mb-6 text-xs uppercase tracking-[0.25em] text-fg/40">Gallery</p>
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                  {project.gallery.map((src, i) => (
-                    <GalleryItem key={src + i} src={src} i={i} coarse={coarse} />
-                  ))}
-                </div>
+                <Gallery key={project.id} items={project.gallery} />
               </div>
             </div>
           </motion.div>

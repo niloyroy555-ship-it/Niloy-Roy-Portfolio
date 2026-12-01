@@ -6,18 +6,17 @@ import Lenis from 'lenis'
 export default function SmoothScroll({ children }) {
   useEffect(() => {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    const touch =
-      'ontouchstart' in window ||
-      navigator.maxTouchPoints > 0
+    // Phones/tablets: leave scrolling to the browser. Native momentum scroll
+    // runs off the main thread; Lenis' touch sync re-implements it in JS and
+    // is the main reason a page feels laggy under a finger.
+    const touch = window.matchMedia('(hover: none) and (pointer: coarse)').matches
 
-    if (reduce) return
+    if (reduce || touch) return
 
     const lenis = new Lenis({
       lerp: 0.09,
       smoothWheel: true,
-      syncTouch: true,
       wheelMultiplier: 1,
-      touchMultiplier: touch ? 1.15 : 1.4,
     })
     window.__lenis = lenis
 

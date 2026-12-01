@@ -11,14 +11,39 @@ const ease = [0.22, 1, 0.36, 1]
 
 const clamp = (v, min, max) => Math.min(max, Math.max(min, v))
 
-export default function Hero({ ready = true }) {
+function RoleRotator() {
   const [roleIdx, setRoleIdx] = useState(0)
+  useEffect(() => {
+    const id = setInterval(() => setRoleIdx((i) => (i + 1) % profile.roles.length), 2400)
+    return () => clearInterval(id)
+  }, [])
+  return (
+    <AnimatePresence mode="wait">
+      <motion.p
+        key={roleIdx}
+        initial={{ y: '100%', opacity: 0, filter: 'blur(6px)' }}
+        animate={{ y: '0%', opacity: 1, filter: 'blur(0px)' }}
+        exit={{ y: '-100%', opacity: 0, filter: 'blur(6px)' }}
+        transition={{ duration: 0.6, ease }}
+        className="text-lg font-light text-fg/75 lg:text-2xl"
+      >
+        {profile.roles[roleIdx]}
+      </motion.p>
+    </AnimatePresence>
+  )
+}
+
+export default function Hero({ ready = true }) {
+  // Whether the hero is on screen. Used to pause the background video and
+  // skip gyro/parallax work once the visitor has scrolled past it.
+  const inViewRef = useRef(true)
   const ref = useRef(null)
   const videoRef = useRef(null)
   // Respect prefers-reduced-motion: skip autoplay/loop for the background
   // video entirely and just leave the poster frame showing, same spirit as
   // the gyro listener below being skipped for the same media query.
   const [reduceMotion, setReduceMotion] = useState(false)
+  const reduceMotionRef = useRef(false)
   // Phones/tablets have no mouse — gyro tilt is their *only* way to drive
   // this effect, so it needs a noticeably larger range than the desktop
   // mouse-parallax version to actually read as "the background reacts to
@@ -43,12 +68,22 @@ export default function Hero({ ready = true }) {
   const bgRotY = useSpring(useTransform(mx, [-0.5, 0.5], [2.5, -2.5]), { stiffness: 50, damping: 22 })
 
   useEffect(() => {
-    const id = setInterval(() => setRoleIdx((i) => (i + 1) % profile.roles.length), 2400)
-    return () => clearInterval(id)
+    const section = ref.current
+    const video = videoRef.current
+    if (!section || !video) return
+    const io = new IntersectionObserver(([entry]) => {
+      inViewRef.current = entry.isIntersecting
+      if (entry.isIntersecting) { if (!reduceMotionRef.current) video.play().catch(() => {}) }
+      else video.pause()
+    })
+    io.observe(section)
+    return () => io.disconnect()
   }, [])
 
   useEffect(() => {
-    setReduceMotion(window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    reduceMotionRef.current = reduce
+    setReduceMotion(reduce)
   }, [])
 
   // gyroscope tilt on devices that expose orientation (Android; iOS grants it
@@ -63,6 +98,7 @@ export default function Hero({ ready = true }) {
     let latest = null
     const onOrient = (e) => {
       if (e.gamma == null || e.beta == null) return
+      if (!inViewRef.current) return // hero is off screen, nothing to tilt
       latest = e
       // Android can fire deviceorientation 30-60x/sec; batching to one
       // update per animation frame avoids recomputing the spring chain
@@ -159,6 +195,7 @@ export default function Hero({ ready = true }) {
             playsInline
             preload="auto"
             disablePictureInPicture
+            disableRemotePlayback
             onTimeUpdate={handleTimeUpdate}
             aria-hidden="true"
           >
@@ -224,18 +261,7 @@ export default function Hero({ ready = true }) {
 
           {/* morphing role */}
           <div className="mt-5 flex h-8 items-center justify-center overflow-hidden lg:h-10">
-            <AnimatePresence mode="wait">
-              <motion.p
-                key={roleIdx}
-                initial={{ y: '100%', opacity: 0, filter: 'blur(6px)' }}
-                animate={{ y: '0%', opacity: 1, filter: 'blur(0px)' }}
-                exit={{ y: '-100%', opacity: 0, filter: 'blur(6px)' }}
-                transition={{ duration: 0.6, ease }}
-                className="text-lg font-light text-fg/75 lg:text-2xl"
-              >
-                {profile.roles[roleIdx]}
-              </motion.p>
-            </AnimatePresence>
+            <RoleRotator />
           </div>
 
           <motion.p

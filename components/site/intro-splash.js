@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import ParticleField from './particle-field'
+import { useCoarsePointer } from '@/hooks/use-coarse-pointer'
 
 const SEEN_KEY = 'nr_intro_seen'
 const REVEAL_MS = 2600 // let the particles + "Loading" play, then reveal
@@ -12,6 +13,7 @@ const REVEAL_MS = 2600 // let the particles + "Loading" play, then reveal
 export default function IntroSplash({ onReveal }) {
   // boot -> live -> exiting -> done
   const [phase, setPhase] = useState('boot')
+  const coarse = useCoarsePointer()
   const finished = useRef(false)
   const timers = useRef([])
   const revealRef = useRef(onReveal)
@@ -55,7 +57,8 @@ export default function IntroSplash({ onReveal }) {
           aria-label="Skip intro"
           className="fixed inset-0 z-[120] cursor-pointer overflow-hidden bg-[#F5F4F0]"
           initial={{ opacity: 1 }}
-          exit={{ opacity: 0, scale: 1.12, filter: 'blur(24px)' }}
+          // a full-screen blur + scale is too heavy for phones: just fade there
+          exit={coarse ? { opacity: 0 } : { opacity: 0, scale: 1.12, filter: 'blur(24px)' }}
           transition={{ duration: 0.95, ease: [0.22, 1, 0.36, 1] }}
         >
           {/* dark particle field drifting on the light backdrop */}

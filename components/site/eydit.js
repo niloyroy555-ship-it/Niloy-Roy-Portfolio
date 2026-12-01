@@ -7,6 +7,7 @@ import { ChevronLeft, ChevronRight, Play, X } from 'lucide-react'
 import { films, instagramReels, verticalEdits } from '@/lib/eydit-films'
 import { useCoarsePointer } from '@/hooks/use-coarse-pointer'
 import { Reveal, TextReveal } from './reveal'
+import AutoVideo, { setAutoVideoGroupSuspended } from './auto-video'
 
 const mediaPath = '/works/eydit/'
 
@@ -21,7 +22,9 @@ function FilmCard({ film, onPlay, large = false, className = '' }) {
       data-cursor-label="Play"
       className={`group relative isolate block w-full overflow-hidden rounded-2xl bg-black text-left text-white ring-1 ring-inset ring-white/10 focus-visible:outline-brand sm:rounded-3xl ${className}`}
     >
-      <img src={mediaPath + film.id + '.webp'} alt="" loading="lazy" decoding="async"
+      {/* Short muted preview that plays while the card is on screen; the
+          poster frame is what shows until it loads. */}
+      <AutoVideo src={mediaPath + 'previews/' + film.id + '.mp4'} poster={mediaPath + film.id + '.webp'} preload="auto"
         className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out motion-safe:group-hover:scale-105" />
       <span className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/10 to-transparent" />
       <span className="absolute right-3 top-3 rounded-full bg-black/60 px-2.5 py-1 font-mono text-xs tabular-nums">{film.duration}</span>
@@ -88,6 +91,7 @@ export default function Eydit({ onPlayerChange }) {
     })
     dialog.current.showModal()
     window.__lenis?.stop()
+    setAutoVideoGroupSuspended('page', true)
     window.history.pushState({ eyditFilm: film.id }, '')
   }
 
@@ -95,6 +99,7 @@ export default function Eydit({ onPlayerChange }) {
     setSelected(null)
     onPlayerChange(false)
     window.__lenis?.start()
+    setAutoVideoGroupSuspended('page', false)
     trigger.current?.focus({ preventScroll: true })
     if (window.history.state?.eyditFilm) window.history.back()
   }
