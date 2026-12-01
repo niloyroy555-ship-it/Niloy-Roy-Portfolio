@@ -10,6 +10,7 @@ import { useActiveSection } from '@/hooks/use-active-section'
 
 const links = [
   { label: 'Work', id: '#work' },
+  { label: 'Eydit', id: '#eydit' },
   { label: 'About', id: '#about' },
   { label: 'Skills', id: '#skills' },
   { label: 'Experience', id: '#experience' },

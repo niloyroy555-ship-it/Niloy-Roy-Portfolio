@@ -30,6 +30,7 @@ const formatTime = (secs) => {
 const BAR_PEAKS = [7, 15, 10, 18, 9]
 
 export default function AudioPlayer({
+  filmOpen = false,
   src = '/audio/kanye-power-instrumental.mp3',
   // Edit these two to whatever track is actually playing.
   title = 'Now Playing',
@@ -158,6 +159,7 @@ export default function AudioPlayer({
     <>
       <audio
         ref={audioRef}
+        muted={filmOpen || muted}
         src={src}
         loop
         preload="metadata"

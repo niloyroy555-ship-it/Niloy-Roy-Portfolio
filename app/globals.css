@@ -267,3 +267,27 @@ input, textarea, select {
     scroll-behavior: auto !important;
   }
 }
+
+.cursor-none-desktop .eydit-player,
+.cursor-none-desktop .eydit-player * {
+  cursor: auto !important;
+}
+
+.eydit-player::backdrop {
+  background: rgba(3, 4, 12, 0.85);
+  backdrop-filter: blur(8px);
+}
+
+body:has(.eydit-player[open]) {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .eydit-player[open] {
+    animation: eydit-player-in 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @keyframes eydit-player-in {
+    from { opacity: 0; transform: translateY(20px) scale(0.95); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+}

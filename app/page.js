@@ -19,6 +19,7 @@ import Portfolio from '@/components/site/portfolio'
 // parse/execute time (not just network) is a real chunk of "time until
 // scrolling feels responsive". These still render their HTML normally;
 // only the JS module loading is deferred.
+const Eydit = dynamic(() => import('@/components/site/eydit'))
 const About = dynamic(() => import('@/components/site/about'))
 const Timeline = dynamic(() => import('@/components/site/timeline'))
 const Contact = dynamic(() => import('@/components/site/contact'))
@@ -29,6 +30,7 @@ const ProjectModal = dynamic(() => import('@/components/site/project-modal'), { 
 
 function App() {
   const [active, setActive] = useState(null)
+  const [filmOpen, setFilmOpen] = useState(false)
   // becomes true the moment the intro starts revealing the hero
   const [heroReady, setHeroReady] = useState(false)
   // Stable reference: without this, every unrelated re-render of App (e.g.
@@ -46,6 +48,7 @@ function App() {
         <IntroSplash onReveal={() => setHeroReady(true)} />
         <Nav />
         <AudioPlayer
+          filmOpen={filmOpen}
           src="/audio/kanye-power-instrumental.mp3"
           title="Now Playing"
           artist="Kanye West - POWER (Instrumental)"
@@ -54,6 +57,7 @@ function App() {
           <Hero ready={heroReady} />
           <Marquee />
           <Portfolio onOpen={setActive} />
+          <Eydit onPlayerChange={setFilmOpen} />
           <About />
           <Timeline />
           <Contact />
