@@ -181,48 +181,40 @@ export default function ProjectModal({ project, onClose }) {
             {/* Hero media */}
             <div className={`relative w-full overflow-hidden ${heroIsVideo ? 'flex aspect-[16/9] max-h-[75vh] items-center justify-center bg-black' : 'aspect-[16/9]'}`}>
               {heroIsVideo ? (
-                <>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={project.cover.replace('/motion/', '/motion/posters/').replace('.mp4', '.jpg')}
-                    alt=""
-                    aria-hidden
-                    className="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover opacity-30 blur-2xl"
-                  />
-                  <div className="relative z-[1] flex h-full w-full items-center justify-center gap-2 px-1 sm:gap-3">
-                    {leftHeroVideo && (
-                      <div className="hidden h-full aspect-[9/16] shrink-0 overflow-hidden opacity-85 transition-opacity hover:opacity-100 sm:block">
-                        <RevealMedia
-                          type="video"
-                          src={leftHeroVideo}
-                          poster={leftHeroVideo.replace('/motion/', '/motion/posters/').replace('.mp4', '.jpg')}
-                          className="h-full w-full object-cover"
-                          videoProps={{ group: 'modal', controls: false }}
-                        />
-                      </div>
-                    )}
-                    <div className="relative h-full aspect-[9/16] max-w-full shrink-0 overflow-hidden shadow-[0_0_40px_rgba(0,0,0,0.65)]">
+                <div className="relative z-[1] grid h-full w-full grid-cols-1 gap-0 sm:grid-cols-3">
+                  {leftHeroVideo && (
+                    <div className="hidden h-full w-full overflow-hidden sm:block">
                       <RevealMedia
                         type="video"
-                        src={project.cover}
-                        poster={project.cover.replace('/motion/', '/motion/posters/').replace('.mp4', '.jpg')}
-                        className="h-full w-full object-contain"
-                        videoProps={{ group: 'modal', controls: coarse }}
+                        src={leftHeroVideo}
+                        poster={leftHeroVideo.replace('/motion/', '/motion/posters/').replace('.mp4', '.jpg')}
+                        className="h-full w-full object-cover"
+                        videoProps={{ group: 'modal', controls: false }}
                       />
                     </div>
-                    {rightHeroVideo && (
-                      <div className="hidden h-full aspect-[9/16] shrink-0 overflow-hidden opacity-85 transition-opacity hover:opacity-100 sm:block">
-                        <RevealMedia
-                          type="video"
-                          src={rightHeroVideo}
-                          poster={rightHeroVideo.replace('/motion/', '/motion/posters/').replace('.mp4', '.jpg')}
-                          className="h-full w-full object-cover"
-                          videoProps={{ group: 'modal', controls: false }}
-                        />
-                      </div>
-                    )}
+                  )}
+                  <div className="relative h-full w-full overflow-hidden">
+                    <RevealMedia
+                      type="video"
+                      src={project.cover}
+                      poster={project.cover.replace('/motion/', '/motion/posters/').replace('.mp4', '.jpg')}
+                      className="h-full w-full object-cover"
+                      style={heroStyle}
+                      videoProps={{ group: 'modal', controls: coarse }}
+                    />
                   </div>
-                </>
+                  {rightHeroVideo && (
+                    <div className="hidden h-full w-full overflow-hidden sm:block">
+                      <RevealMedia
+                        type="video"
+                        src={rightHeroVideo}
+                        poster={rightHeroVideo.replace('/motion/', '/motion/posters/').replace('.mp4', '.jpg')}
+                        className="h-full w-full object-cover"
+                        videoProps={{ group: 'modal', controls: false }}
+                      />
+                    </div>
+                  )}
+                </div>
               ) : (
                 <RevealMedia type="image" src={project.cover} alt={project.title} className="h-full w-full object-cover" style={heroStyle} />
               )}

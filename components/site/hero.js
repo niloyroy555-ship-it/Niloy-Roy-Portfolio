@@ -268,7 +268,8 @@ export default function Hero({ ready = true }) {
             initial={{ opacity: 0, y: 16 }}
             animate={ready ? { opacity: 1, y: 0 } : {}}
             transition={{ delay: 0.75, duration: 0.9 }}
-            className="mx-auto mt-5 max-w-lg text-balance text-sm font-normal leading-relaxed text-white/95 drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)] lg:text-base"
+            style={{ color: '#ffffff', textShadow: '0 2px 14px rgba(0,0,0,0.85), 0 1px 4px rgba(0,0,0,0.9)' }}
+            className="mx-auto mt-5 max-w-lg text-balance text-sm font-normal leading-relaxed text-white lg:text-base"
           >
             {profile.tagline}
           </motion.p>
