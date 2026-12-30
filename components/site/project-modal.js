@@ -153,13 +153,12 @@ export default function ProjectModal({ project, onClose }) {
         >
           {/* Backdrop */}
           <motion.div
-            className={`absolute inset-0 ${coarse ? 'bg-base/95' : 'bg-base/75'}`}
-            style={coarse ? undefined : { backdropFilter: 'blur(8px)', WebkitBackdropFilter: 'blur(8px)' }}
+            className="absolute inset-0 bg-base/90"
             onClick={onClose}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.35 }}
+            transition={{ duration: 0.3 }}
           />
           <motion.div
             initial={{ scale: 0.95, opacity: 0, y: 20 }}

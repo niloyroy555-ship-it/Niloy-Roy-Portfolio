@@ -21,10 +21,10 @@ function RoleRotator() {
     <AnimatePresence mode="wait">
       <motion.p
         key={roleIdx}
-        initial={{ y: '100%', opacity: 0, filter: 'blur(6px)' }}
-        animate={{ y: '0%', opacity: 1, filter: 'blur(0px)' }}
-        exit={{ y: '-100%', opacity: 0, filter: 'blur(6px)' }}
-        transition={{ duration: 0.6, ease }}
+        initial={{ y: '100%', opacity: 0 }}
+        animate={{ y: '0%', opacity: 1 }}
+        exit={{ y: '-100%', opacity: 0 }}
+        transition={{ duration: 0.35, ease }}
         className="text-lg font-light text-white/85 lg:text-2xl"
       >
         {profile.roles[roleIdx]}
@@ -251,9 +251,9 @@ export default function Hero({ ready = true }) {
           </motion.div>
 
           <motion.h1
-            initial={{ opacity: 0, y: 24, filter: 'blur(10px)' }}
-            animate={ready ? { opacity: 1, y: 0, filter: 'blur(0px)' } : {}}
-            transition={{ delay: 0.35, duration: 1, ease }}
+            initial={{ opacity: 0, y: 20 }}
+            animate={ready ? { opacity: 1, y: 0 } : {}}
+            transition={{ delay: 0.35, duration: 0.85, ease }}
             className="text-4xl font-semibold tracking-tight text-white sm:text-6xl lg:text-7xl"
           >
             {profile.firstName} <span className="hero-name-gradient">{profile.lastName}</span>

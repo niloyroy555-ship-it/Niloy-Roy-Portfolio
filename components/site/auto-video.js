@@ -139,7 +139,7 @@ export default function AutoVideo({
       disablePictureInPicture
       aria-hidden={controls ? undefined : true}
       className={className}
-      style={style}
+      style={{ transform: 'translateZ(0)', backfaceVisibility: 'hidden', ...style }}
       {...rest}
     />
   )
