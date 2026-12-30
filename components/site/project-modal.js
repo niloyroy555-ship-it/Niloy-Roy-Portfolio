@@ -134,6 +134,11 @@ export default function ProjectModal({ project, onClose }) {
 
   const heroIsVideo = project && project.type === 'video'
   const heroStyle = { objectPosition: project?.modalCoverPosition || project?.coverPosition || 'center' }
+  const extraHeroVideos = heroIsVideo
+    ? (project?.gallery || []).filter((s) => s.endsWith('.mp4') && s !== project.cover).slice(0, 2)
+    : []
+  const leftHeroVideo = extraHeroVideos[0]
+  const rightHeroVideo = extraHeroVideos[1]
 
   return (
     <AnimatePresence mode="wait">
@@ -182,23 +187,48 @@ export default function ProjectModal({ project, onClose }) {
                     src={project.cover.replace('/motion/', '/motion/posters/').replace('.mp4', '.jpg')}
                     alt=""
                     aria-hidden
-                    className="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover opacity-35 blur-2xl"
+                    className="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover opacity-30 blur-2xl"
                   />
-                  <div className="relative z-[1] h-full aspect-[9/16] max-w-full overflow-hidden">
-                    <RevealMedia
-                      type="video"
-                      src={project.cover}
-                      poster={project.cover.replace('/motion/', '/motion/posters/').replace('.mp4', '.jpg')}
-                      className="h-full w-full object-contain"
-                      videoProps={{ group: 'modal', controls: coarse }}
-                    />
+                  <div className="relative z-[1] flex h-full w-full items-center justify-center gap-2 px-1 sm:gap-3">
+                    {leftHeroVideo && (
+                      <div className="hidden h-full aspect-[9/16] shrink-0 overflow-hidden opacity-85 transition-opacity hover:opacity-100 sm:block">
+                        <RevealMedia
+                          type="video"
+                          src={leftHeroVideo}
+                          poster={leftHeroVideo.replace('/motion/', '/motion/posters/').replace('.mp4', '.jpg')}
+                          className="h-full w-full object-cover"
+                          videoProps={{ group: 'modal', controls: false }}
+                        />
+                      </div>
+                    )}
+                    <div className="relative h-full aspect-[9/16] max-w-full shrink-0 overflow-hidden shadow-[0_0_40px_rgba(0,0,0,0.65)]">
+                      <RevealMedia
+                        type="video"
+                        src={project.cover}
+                        poster={project.cover.replace('/motion/', '/motion/posters/').replace('.mp4', '.jpg')}
+                        className="h-full w-full object-contain"
+                        videoProps={{ group: 'modal', controls: coarse }}
+                      />
+                    </div>
+                    {rightHeroVideo && (
+                      <div className="hidden h-full aspect-[9/16] shrink-0 overflow-hidden opacity-85 transition-opacity hover:opacity-100 sm:block">
+                        <RevealMedia
+                          type="video"
+                          src={rightHeroVideo}
+                          poster={rightHeroVideo.replace('/motion/', '/motion/posters/').replace('.mp4', '.jpg')}
+                          className="h-full w-full object-cover"
+                          videoProps={{ group: 'modal', controls: false }}
+                        />
+                      </div>
+                    )}
                   </div>
                 </>
               ) : (
                 <RevealMedia type="image" src={project.cover} alt={project.title} className="h-full w-full object-cover" style={heroStyle} />
               )}
 
-              <div className="pointer-events-none absolute bottom-6 left-6 right-6 z-[2]" style={{ textShadow: '0 2px 16px rgba(0,0,0,0.55), 0 1px 4px rgba(0,0,0,0.5)' }}>
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[2] h-32 bg-gradient-to-t from-black/75 via-black/30 to-transparent" />
+              <div className="pointer-events-none absolute bottom-6 left-6 right-6 z-[3]" style={{ textShadow: '0 2px 16px rgba(0,0,0,0.55), 0 1px 4px rgba(0,0,0,0.5)' }}>
                 <span className="mb-3 inline-block rounded-full glass-chip px-3 py-1 text-[11px] tracking-wide text-white/85">{project.category} · {project.year}</span>
                 <h2 className="text-3xl font-semibold leading-tight tracking-tight text-white md:text-4xl lg:text-5xl">{project.title}</h2>
               </div>
