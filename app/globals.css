@@ -141,6 +141,11 @@
   .light .hero-glass-panel {
     background: linear-gradient(135deg, rgba(255, 255, 255, 0.32), rgba(255, 255, 255, 0.1));
   }
+  /* Keep chips/buttons inside the dark hero glass panel dark & crisp in light mode */
+  .light .hero-glass-panel .glass-chip {
+    background: linear-gradient(180deg, rgba(20, 22, 40, 0.62), rgba(14, 16, 30, 0.5));
+    border-color: rgba(255, 255, 255, 0.16);
+  }
 
   .text-gradient {
     background: linear-gradient(115deg, #9db6ff 0%, #c3b5ff 45%, #eef1ff 100%);

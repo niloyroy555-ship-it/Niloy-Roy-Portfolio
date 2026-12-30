@@ -25,7 +25,7 @@ function RoleRotator() {
         animate={{ y: '0%', opacity: 1, filter: 'blur(0px)' }}
         exit={{ y: '-100%', opacity: 0, filter: 'blur(6px)' }}
         transition={{ duration: 0.6, ease }}
-        className="text-lg font-light text-fg/75 lg:text-2xl"
+        className="text-lg font-light text-white/85 lg:text-2xl"
       >
         {profile.roles[roleIdx]}
       </motion.p>
@@ -244,7 +244,7 @@ export default function Hero({ ready = true }) {
             initial={{ opacity: 0, y: 10 }}
             animate={ready ? { opacity: 1, y: 0 } : {}}
             transition={{ delay: 0.45, duration: 0.8 }}
-            className="mx-auto mb-7 inline-flex items-center gap-2 rounded-full glass-chip px-4 py-1.5 text-xs text-fg/70"
+            className="mx-auto mb-7 inline-flex items-center gap-2 rounded-full glass-chip px-4 py-1.5 text-xs text-white/80"
           >
             <span className="h-1.5 w-1.5 animate-pulse-soft rounded-full bg-emerald-400" />
             Available for freelance &amp; full-time · {profile.location}
@@ -268,7 +268,7 @@ export default function Hero({ ready = true }) {
             initial={{ opacity: 0, y: 16 }}
             animate={ready ? { opacity: 1, y: 0 } : {}}
             transition={{ delay: 0.75, duration: 0.9 }}
-            className="mx-auto mt-5 max-w-lg text-balance text-sm font-light leading-relaxed text-fg/70 lg:text-white/80 lg:text-base"
+            className="mx-auto mt-5 max-w-lg text-balance text-sm font-light leading-relaxed text-white/80 lg:text-base"
           >
             {profile.tagline}
           </motion.p>
@@ -295,7 +295,7 @@ export default function Hero({ ready = true }) {
               <button
                 onClick={() => scrollToId('#contact')}
                 data-cursor="link"
-                className="rounded-full glass-chip px-7 py-3.5 text-sm font-semibold text-fg transition-colors hover:bg-fg/5"
+                className="rounded-full glass-chip px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-white/10"
               >
                 Contact Me
               </button>
