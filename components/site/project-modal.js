@@ -23,7 +23,7 @@ function GalleryItem({ src, i }) {
           poster={poster}
           delay={(i % 2) * 0.08}
           className="h-full w-full object-cover"
-          videoProps={{ controls: true, group: 'modal' }}
+          videoProps={{ controls: true, group: 'modal', autoPlay: false, defaultMuted: false }}
         />
       ) : (
         <RevealMedia

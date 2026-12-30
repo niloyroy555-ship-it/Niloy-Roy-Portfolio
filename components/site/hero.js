@@ -254,9 +254,9 @@ export default function Hero({ ready = true }) {
             initial={{ opacity: 0, y: 24, filter: 'blur(10px)' }}
             animate={ready ? { opacity: 1, y: 0, filter: 'blur(0px)' } : {}}
             transition={{ delay: 0.35, duration: 1, ease }}
-            className="text-4xl font-semibold tracking-tight text-fg sm:text-6xl lg:text-7xl"
+            className="text-4xl font-semibold tracking-tight text-white sm:text-6xl lg:text-7xl"
           >
-            {profile.firstName} <span className="text-gradient">{profile.lastName}</span>
+            {profile.firstName} <span className="hero-name-gradient">{profile.lastName}</span>
           </motion.h1>
 
           {/* morphing role */}

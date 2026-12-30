@@ -63,6 +63,8 @@ export default function AutoVideo({
   group = 'page',
   preload = 'metadata',
   controls = false,
+  autoPlay = true,
+  defaultMuted = true,
   ...rest
 }) {
   const ref = useRef(null)
@@ -71,14 +73,16 @@ export default function AutoVideo({
   useEffect(() => {
     const el = ref.current
     if (!el) return
-    // React does not reliably reflect the `muted` prop onto the element, and
-    // iOS only allows autoplay for videos that are muted *before* play().
-    el.muted = true
-    el.defaultMuted = true
+    // Only force mute before play() when autoplaying silently (e.g. hero/grid
+    // previews). Modal gallery videos with controls let users play audio.
+    if (defaultMuted) {
+      el.muted = true
+      el.defaultMuted = true
+    }
 
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     const handle = { el, group, visible: false, ratio: 0 }
-    registry.add(handle)
+    if (autoPlay) registry.add(handle)
 
     // 1) start downloading shortly before the clip scrolls into view
     const near = new IntersectionObserver(
@@ -95,6 +99,7 @@ export default function AutoVideo({
     // 2) play only while a good part of it is actually visible
     const view = new IntersectionObserver(
       ([entry]) => {
+        if (!autoPlay) return
         const bigEnough =
           entry.intersectionRatio >= 0.4 || entry.intersectionRect.height >= window.innerHeight * 0.4
         handle.visible = !reduce && entry.isIntersecting && bigEnough
@@ -112,20 +117,20 @@ export default function AutoVideo({
       playing.delete(handle)
       rebalance()
     }
-  }, [group])
+  }, [group, autoPlay, defaultMuted])
 
   // The clip may already be on screen by the time its src is attached;
   // play() before that point is rejected, so try again once it is set.
   useEffect(() => {
-    if (armed) rebalance()
-  }, [armed])
+    if (armed && autoPlay) rebalance()
+  }, [armed, autoPlay])
 
   return (
     <video
       ref={ref}
       src={armed ? src : undefined}
       poster={poster}
-      muted
+      muted={defaultMuted}
       loop
       playsInline
       preload={armed ? preload : 'none'}

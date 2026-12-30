@@ -154,6 +154,14 @@
     background-clip: text;
     color: transparent;
   }
+  /* Hero name sits over the always-dark video backdrop, so keep the exact
+     same light gradient in both light and dark modes (desktop & mobile). */
+  .hero-name-gradient {
+    background: linear-gradient(115deg, #9db6ff 0%, #c3b5ff 45%, #eef1ff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
 
   .text-balance { text-wrap: balance; }
   .mask-fade-x { -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent); }
