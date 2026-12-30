@@ -65,10 +65,11 @@ export default function AutoVideo({
   controls = false,
   autoPlay = true,
   defaultMuted = true,
+  immediate = false,
   ...rest
 }) {
   const ref = useRef(null)
-  const [armed, setArmed] = useState(false)
+  const [armed, setArmed] = useState(immediate)
 
   useEffect(() => {
     const el = ref.current

@@ -55,7 +55,7 @@ export default function RevealMedia({
   // Videos play while on screen and pause when scrolled away, on every device.
   // The poster frame covers loading, so no fade-in gate is needed.
   if (type === 'video') {
-    const { group, preload, controls, autoPlay, defaultMuted } = videoProps
+    const { group, preload, controls, autoPlay, defaultMuted, immediate } = videoProps
     return (
       <div ref={ref} className={`relative overflow-hidden ${wrapperClassName}`}>
         <AutoVideo
@@ -66,6 +66,7 @@ export default function RevealMedia({
           controls={controls}
           autoPlay={autoPlay}
           defaultMuted={defaultMuted}
+          immediate={immediate}
           className={className}
           style={style}
         />

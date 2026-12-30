@@ -189,7 +189,7 @@ export default function ProjectModal({ project, onClose }) {
                         src={leftHeroVideo}
                         poster={leftHeroVideo.replace('/motion/', '/motion/posters/').replace('.mp4', '.jpg')}
                         className="h-full w-full object-cover"
-                        videoProps={{ group: 'modal', controls: false }}
+                        videoProps={{ group: 'modal', controls: false, preload: 'auto', immediate: true }}
                       />
                     </div>
                   )}
@@ -200,7 +200,7 @@ export default function ProjectModal({ project, onClose }) {
                       poster={project.cover.replace('/motion/', '/motion/posters/').replace('.mp4', '.jpg')}
                       className="h-full w-full object-cover"
                       style={heroStyle}
-                      videoProps={{ group: 'modal', controls: coarse }}
+                      videoProps={{ group: 'modal', controls: coarse, preload: 'auto', immediate: true }}
                     />
                   </div>
                   {rightHeroVideo && (
@@ -210,7 +210,7 @@ export default function ProjectModal({ project, onClose }) {
                         src={rightHeroVideo}
                         poster={rightHeroVideo.replace('/motion/', '/motion/posters/').replace('.mp4', '.jpg')}
                         className="h-full w-full object-cover"
-                        videoProps={{ group: 'modal', controls: false }}
+                        videoProps={{ group: 'modal', controls: false, preload: 'auto', immediate: true }}
                       />
                     </div>
                   )}
