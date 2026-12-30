@@ -181,9 +181,9 @@ export default function ProjectModal({ project, onClose }) {
             {/* Hero media */}
             <div className={`relative w-full overflow-hidden ${heroIsVideo ? 'flex aspect-[16/9] max-h-[75vh] items-center justify-center bg-black' : 'aspect-[16/9]'}`}>
               {heroIsVideo ? (
-                <div className="relative z-[1] grid h-full w-full grid-cols-1 gap-0 sm:grid-cols-3">
+                <div className="relative z-[1] grid h-full w-full grid-cols-3 gap-0">
                   {leftHeroVideo && (
-                    <div className="hidden h-full w-full overflow-hidden sm:block">
+                    <div className="h-full w-full overflow-hidden">
                       <RevealMedia
                         type="video"
                         src={leftHeroVideo}
@@ -204,7 +204,7 @@ export default function ProjectModal({ project, onClose }) {
                     />
                   </div>
                   {rightHeroVideo && (
-                    <div className="hidden h-full w-full overflow-hidden sm:block">
+                    <div className="h-full w-full overflow-hidden">
                       <RevealMedia
                         type="video"
                         src={rightHeroVideo}
@@ -219,7 +219,7 @@ export default function ProjectModal({ project, onClose }) {
                 <RevealMedia type="image" src={project.cover} alt={project.title} className="h-full w-full object-cover" style={heroStyle} />
               )}
 
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[2] h-32 bg-gradient-to-t from-black/75 via-black/30 to-transparent" />
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[2] h-20 bg-gradient-to-t from-black/60 via-black/20 to-transparent sm:h-28" />
               <div className="pointer-events-none absolute bottom-6 left-6 right-6 z-[3]" style={{ textShadow: '0 2px 16px rgba(0,0,0,0.55), 0 1px 4px rgba(0,0,0,0.5)' }}>
                 <span className="mb-3 inline-block rounded-full glass-chip px-3 py-1 text-[11px] tracking-wide text-white/85">{project.category} · {project.year}</span>
                 <h2 className="text-3xl font-semibold leading-tight tracking-tight text-white md:text-4xl lg:text-5xl">{project.title}</h2>
